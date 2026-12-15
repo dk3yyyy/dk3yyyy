@@ -18,17 +18,35 @@ I build Python LLM systems whose answers can be checked: retrieval with citation
 
 ## Selected work
 
-| Project | What it is | Evidence |
-| --- | --- | --- |
-| [**Local Review Intelligence**](https://github.com/dk3yyyy/local_AI_agent) | Local-first RAG over review data. Every citation must map to a retrieved review, and unsupported questions get an honest "no answer". | Hybrid Recall@5 **0.923** vs **0.770** for BM25; structured answers lifted answer success from **0.84** to **0.96** on 30 labelled cases. [Reports](https://github.com/dk3yyyy/local_AI_agent/tree/main/evaluation/results) |
-| [**Volyx Lens**](https://github.com/dk3yyyy/volyx-lens) | A private desktop assistant: you choose what it can see and hear, keys stay in the main process. | **v0.9.0** for macOS, Windows and Linux, with checksums and SBOMs on every release. [Product](https://volyxlens.pages.dev/) |
-| [**Football Forecasting Lab**](https://github.com/dk3yyyy/football_predictor) | Temporal ML evaluation with frozen holdouts and calibrated models. | **53.77%** accuracy against a **56.70%** bookmaker benchmark on 1,140 matches, and the report says plainly that it does not beat it. [Evaluation](https://github.com/dk3yyyy/football_predictor#verified-evaluation-snapshot) |
+### [Local Review Intelligence](https://github.com/dk3yyyy/local_AI_agent)
+
+Local-first RAG over review data. Every citation must map to a retrieved review, and questions the evidence can't answer get an explicit "no answer".
+
+On 30 labelled cases, Recall@5 is **0.923** hybrid, **0.913** semantic and **0.770** BM25. Structured JSON answers raised answer success from **0.84** to **0.96**. [Reports](https://github.com/dk3yyyy/local_AI_agent/tree/main/evaluation/results)
+
+### [Bug Hunter](https://github.com/dk3yyyy/bug-hunter)
+
+An AI pull-request reviewer that runs on the model you choose. A second, sceptical pass drops weak findings, and instructions hidden in a PR are flagged, not obeyed.
+
+Live instance, 300+ automated tests in CI, and an eval harness on seeded-bug fixtures. No accuracy claim yet. [Live](https://bug-hunter-ty2y.onrender.com)
+
+### [Volyx Lens](https://github.com/dk3yyyy/volyx-lens)
+
+A desktop assistant for macOS, Windows and Linux. It sends only the screen and audio you select to the model provider you configure.
+
+**v0.9.0** beta with checksums and SBOMs on current releases. API keys are kept in the operating system's credential store. [Product](https://volyxlens.pages.dev/)
+
+### [Football Forecasting Lab](https://github.com/dk3yyyy/football_predictor)
+
+Leakage-safe evaluation of a match-outcome model over six Premier League seasons.
+
+**53.77%** accuracy on 1,140 untouched test matches: above a **45.09%** baseline, below the bookmaker's **56.70%**, and reported as is. [Evaluation](https://github.com/dk3yyyy/football_predictor#verified-evaluation-snapshot)
 
 <details>
 <summary>More work</summary>
 
-- [**Career Ops**](https://github.com/dk3yyyy/career-ops-hermes): local job-search operations, from role discovery to evidence-backed applications and interview preparation.
 - [**Evidence-First Article Pipeline**](https://github.com/dk3yyyy/evidence-first-article-pipeline): a workflow and CLI for researched technical articles, with citations checked before publication.
+- [**Career Ops**](https://github.com/dk3yyyy/career-ops-hermes): local job-search tooling, from role discovery to evidence-backed applications.
 
 </details>
 
@@ -36,31 +54,31 @@ I build Python LLM systems whose answers can be checked: retrieval with citation
 
 **13 merged pull requests across 9 projects**, mostly on agent reliability, evaluation and tracing:
 
-- [**OpenAI Agents SDK #3991**](https://github.com/openai/openai-agents-python/pull/3991): bounded retries for retryable WebSocket failures before a response starts
-- [**Microsoft Agent Framework #7391**](https://github.com/microsoft/agent-framework/pull/7391): excluded tool results no longer leak into Python compaction summaries
-- [**Pydantic AI Harness #503**](https://github.com/pydantic/pydantic-ai-harness/pull/503): model retry context survives a host-side Code Mode session reset
-- [**Mellea #1471**](https://github.com/generative-computing/mellea/pull/1471): deterministic tracing tests for async spans, context propagation and token usage
-- [**FastStream #2961**](https://github.com/ag2ai/faststream/pull/2961): FastAPI 0.140 compatibility with AsyncAPI metadata preserved
+- [**OpenAI Agents SDK #3991**](https://github.com/openai/openai-agents-python/pull/3991): retry WebSocket server errors that happen before a response starts
+- [**Microsoft Agent Framework #7391**](https://github.com/microsoft/agent-framework/pull/7391): ignore excluded tool results when Python compacts a conversation
+- [**Pydantic AI Harness #503**](https://github.com/pydantic/pydantic-ai-harness/pull/503): report unexpected Code Mode session resets
+- [**Mellea #1471**](https://github.com/generative-computing/mellea/pull/1471): tracing coverage with a mocked backend
+- [**FastStream #2961**](https://github.com/ag2ai/faststream/pull/2961): support FastAPI 0.140
 
 <details>
 <summary>Eight more</summary>
 
-- [FastStream #2984](https://github.com/ag2ai/faststream/pull/2984): handler exceptions no longer leak under AnyIO
+- [FastStream #2984](https://github.com/ag2ai/faststream/pull/2984): stop handler exceptions leaking under AnyIO
 - [FastStream #2976](https://github.com/ag2ai/faststream/pull/2976): new Redis consumer groups read existing entries
-- [Pydantic AI Harness #520](https://github.com/pydantic/pydantic-ai-harness/pull/520): URL-safe binary media payloads decode correctly
-- [Mellea #1469](https://github.com/generative-computing/mellea/pull/1469): generation workers stop on stream timeout
-- [Apache Arrow Rust #10486](https://github.com/apache/arrow-rs/pull/10486)
-- [Altair #4089](https://github.com/vega/altair/pull/4089)
-- [FastStream FastAPI #2](https://github.com/faststream-community/faststream_fastapi/pull/2)
-- [Calkit #1028](https://github.com/calkit/calkit/pull/1028)
+- [Pydantic AI Harness #520](https://github.com/pydantic/pydantic-ai-harness/pull/520): decode URL-safe binary media payloads
+- [Mellea #1469](https://github.com/generative-computing/mellea/pull/1469): stop generation workers on stream timeout
+- [FastStream FastAPI #2](https://github.com/faststream-community/faststream_fastapi/pull/2): keep FastStream schema metadata in FastAPI dependencies
+- [Apache Arrow Rust #10486](https://github.com/apache/arrow-rs/pull/10486): validate ListView child nullability in arrow-json
+- [Altair #4089](https://github.com/vega/altair/pull/4089): report a missing anywidget for JupyterChart
+- [Calkit #1028](https://github.com/calkit/calkit/pull/1028): skip unrelated subproject checks for single-item runs
 
 </details>
 
 ## Tools
 
 **Daily:** Python, FastAPI, asyncio, Ollama, Chroma, pytest, scikit-learn, XGBoost<br>
-**Also:** Electron, Swift, React, Docker, GitHub Actions, Playwright, n8n, Azure AI Foundry
+**Also:** TypeScript, Electron, Swift, React, Docker, GitHub Actions, Playwright, n8n
 
 ## Now
 
-Studying for an MSc in Artificial Intelligence at Northumbria University (to September 2027) and open to AI Engineer roles.
+Studying for an MSc in Artificial Intelligence at Northumbria University (to September 2027) and looking for AI Engineer roles in the UK.
