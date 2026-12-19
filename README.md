@@ -3,7 +3,7 @@
     <source media="(prefers-color-scheme: dark) and (max-width: 520px)" srcset="./assets/hero-dark-mobile.svg">
     <source media="(prefers-color-scheme: light) and (max-width: 520px)" srcset="./assets/hero-light-mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="Python systems that show their work. A real question from my Local Review Intelligence evaluation is typed on a laptop, split into tokens, matched against 123 reviews, and answered with four citations that are all verified.">
+    <img src="./assets/hero-light.svg" width="100%" alt="I build intelligent AI systems. A real question from my Local Review Intelligence evaluation is typed on a laptop, split into 13 tokens, matched against 123 reviews, and answered with four citations that are all verified.">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="mailto:joshua0nwachinemere@gmail.com">Email</a>
 </p>
 
-I build Python LLM systems whose answers can be checked: retrieval with citations that must match their sources, evaluations against honest baselines, and reliability fixes in the agent frameworks other people build on.
+I build intelligent AI systems: retrieval, context and evaluation, with answers you can inspect and the checks that prove them. Most of it is Python, with reliability fixes upstream in the open-source agent frameworks I use.
 
 ## Selected work
 
