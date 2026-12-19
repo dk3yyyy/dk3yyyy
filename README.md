@@ -22,7 +22,7 @@ I build Python LLM systems whose answers can be checked: retrieval with citation
 
 Local-first RAG over review data. Every citation must map to a retrieved review, and questions the evidence can't answer get an explicit "no answer".
 
-On 30 labelled cases, Recall@5 is **0.923** hybrid, **0.913** semantic and **0.770** BM25. Structured JSON answers raised answer success from **0.84** to **0.96**. [Reports](https://github.com/dk3yyyy/local_AI_agent/tree/main/evaluation/results)
+On 25 answerable cases, Recall@5 is **0.923** hybrid, **0.913** semantic and **0.770** BM25. The hybrid row comes from a 13 December 2026 run with uncommitted changes; semantic and BM25 are from the clean 1 August 2026 report. Published 0.2.0 records **0.88** answer success, and a later structured-answer run reached **0.96**, also with uncommitted changes. [Reports](https://github.com/dk3yyyy/local_AI_agent/tree/main/evaluation/results)
 
 ### [Bug Hunter](https://github.com/dk3yyyy/bug-hunter)
 
@@ -40,7 +40,7 @@ A desktop assistant for macOS, Windows and Linux. It sends only the screen and a
 
 Leakage-safe evaluation of a match-outcome model over six Premier League seasons.
 
-**53.77%** accuracy on 1,140 untouched test matches: above a **45.09%** baseline, below the bookmaker's **56.70%**, and reported as is. [Evaluation](https://github.com/dk3yyyy/football_predictor#verified-evaluation-snapshot)
+**53.03%** accuracy on 1,520 held-out Premier League matches with the 4.0.1 model: above a **44.47%** majority baseline and below the bookmaker's **55.03%**, with log loss worse than bookmaker closing odds in all four test seasons. [Evaluation](https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/e0-rolling-1920-2223-2324-2425-2526.md)
 
 <details>
 <summary>More work</summary>
