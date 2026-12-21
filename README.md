@@ -28,7 +28,7 @@ On 25 answerable cases, Recall@5 is **0.923** hybrid, **0.913** semantic and **0
 
 An AI pull-request reviewer that runs on the model you choose. A second, sceptical pass drops weak findings, and instructions hidden in a PR are flagged, not obeyed.
 
-Live instance, 300+ automated tests in CI, and an eval harness on seeded-bug fixtures. No accuracy claim yet. [Live](https://bug-hunter-ty2y.onrender.com)
+Live instance, 300+ automated tests in CI, and a 30-fixture seeded-bug eval. One live run scored precision and recall 0.885; caveats in the [eval docs](https://github.com/dk3yyyy/bug-hunter/blob/main/docs/EVAL.md). [Live](https://bug-hunter-ty2y.onrender.com)
 
 ### [Volyx Lens](https://github.com/dk3yyyy/volyx-lens)
 
